@@ -6,12 +6,17 @@ import {
   ScrollView, 
   Image, 
   TouchableOpacity, 
-  FlatList ,
-  SafeAreaView , 
-  SafeAreaViewBase,
+  FlatList,
+  SafeAreaView, 
+  Alert,
 } from "react-native";
 import Icon from 'react-native-vector-icons/Ionicons';
+import { NavigationProp, useNavigation, useFocusEffect } from "@react-navigation/native";
 
+type RootStackParamList = {
+  Home: undefined;
+  ServicesScreen: undefined;
+};  
 
 const categories = [
   { name: "Haircut", image: require("../../assets/images/haircut.jpg") },
@@ -35,13 +40,37 @@ const services = [
   { name: "Nail art", price: 300, desc: "Creative nails", image: require("../../assets/images/nail.jpg") },
 ];
 
-export default function ServicesScreen({ navigation }: { navigation?: any }) {
+export default function ServicesScreen() {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  
+  // Multiple back button methods
+  const handleBackPress = () => {
+    console.log('Back button pressed');
+    
+    try {
+      // Method 1: Try goBack first
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+      } else {
+        // Method 2: Navigate directly to Home if can't go back
+        navigation.navigate('HomeScreen');
+      }
+    } catch (error) {
+      console.log('Navigation error:', error);
+      // Method 3: Reset navigation stack as fallback
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Home' }],
+      });
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity 
-          onPress={() => navigation.navigate('HomeScreen')} 
+          onPress={handleBackPress}
           style={styles.backButton}
         >
           <Icon name="arrow-back" size={24} color="#333" />
@@ -88,7 +117,13 @@ export default function ServicesScreen({ navigation }: { navigation?: any }) {
       {/* Bottom Navigation */}
       <View style={styles.bottomNavWrapper}>
         <View style={styles.bottomNav}>
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity 
+            style={styles.navItem}
+            onPress={() => {
+              console.log('Home button pressed');
+              navigation.navigate('Home');
+            }}
+          >
             <Icon name="home" size={24} color="#fff" />
           </TouchableOpacity>
 
@@ -129,14 +164,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomWidth: 1,
     borderBottomColor: '#f0f0f0',
+    
   },
   backButton: {
     padding: 5,
+    
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#333',
+    marginBottom:45
   },
   headerRight: {
     width: 34, // Same width as back button for centering

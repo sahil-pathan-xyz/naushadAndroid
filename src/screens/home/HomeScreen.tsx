@@ -34,7 +34,7 @@ const HomeScreen = () => {
         break;
       case 'products':
         // navigation.navigate('ProductsScreen');
-        console.log('Navigate to Products Screen');
+       navigation.navigate('OurProducts')
         break;
       case 'videos':
         // navigation.navigate('VideosScreen');
@@ -46,8 +46,9 @@ const HomeScreen = () => {
         break;
       case 'packages':
         // navigation.navigate('PackagesScreen');
-        console.log('Navigate to Packages Screen');
-        break;
+        // console.log('Navigate to Packages Screen');
+        // break;
+         navigation.navigate('OurPackages')
       case 'productPackages':
         // navigation.navigate('ProductPackagesScreen');
         console.log('Navigate to Product Packages Screen');
@@ -114,21 +115,31 @@ const HomeScreen = () => {
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
         {/* Header */}
+        
         <View style={styles.header}>
           <View>
+            <View>
+             <Icon name="location-outline" size={25} color="#777" />
+             <View/>
             <Text style={styles.welcomeText}>Hi Aanchal!</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
-              <Icon name="location-outline" size={14} color="#777" />
+              
               <Text style={styles.locationText}> Indore</Text>
             </View>
           </View>
 
           <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
 
-          <View style={styles.headerIcons}>
-            <Icon name="notifications-outline" size={24} />
-            <Icon name="person-circle-outline" size={28} style={{ marginLeft: 10 }} />
-          </View>
+         <View style={{ flexDirection: "row", alignItems: "center" }}>
+  <TouchableOpacity onPress={() => navigation.navigate("Cart")}>
+    <Icon name="cart-outline" size={26} style={{ marginLeft: 10 }} />
+  </TouchableOpacity>
+
+  <TouchableOpacity onPress={() => navigation.navigate("Notifications")}>
+    <Icon name="notifications-outline" size={26} style={{ marginLeft: 15 }} />
+  </TouchableOpacity>
+</View>
+
         </View>
 
         {/* Gender Selection (radio-like) */}
@@ -150,10 +161,10 @@ const HomeScreen = () => {
 
         {/* Search Bar with filter */}
         <View style={styles.searchBar}>
-          <Icon name="search" size={20} color="#9E9E9E" />
+          <Icon name="search" size={20} color="#706e6eff" />
           <TextInput placeholder="Search" placeholderTextColor="#9E9E9E" style={styles.searchInput} />
           <TouchableOpacity style={styles.searchIconBtn}>
-            <Icon name="options-outline" size={20} color="#333" />
+            <Icon name="options-outline" size={20} color="#625f5fff" />
           </TouchableOpacity>
         </View>
 
@@ -404,12 +415,13 @@ const styles = StyleSheet.create({
     padding: 15,
   },
   welcomeText: {
-    fontSize: 16,
-    fontWeight: '600'
+    fontSize: 10,
+    fontWeight: '400'
   },
   locationText: {
-    fontSize: 14,
-    color: '#777'
+    fontSize: 11,
+    color: '#0b0b0bff',
+    fontWeight:'500'
   },
   logo: {
     width: 154,
@@ -804,7 +816,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#F6B745',
+    backgroundColor: '#f1b427ff',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: -14,
