@@ -17,6 +17,7 @@ const HomeScreen = () => {
   const [gender, setGender] = useState<'Male' | 'Female'>('Male');
   const navigation = useNavigation();
 
+
   // Fixed Navigation handler function
   const handleSectionNavigation = (section: string) => {
     switch (section) {
@@ -37,7 +38,7 @@ const HomeScreen = () => {
         break;
       case 'packages':
         navigation.navigate('OurPackages');
-        break; 
+        break;
       case 'productPackages':
         console.log('Navigate to Product Packages Screen');
         break;
@@ -46,12 +47,14 @@ const HomeScreen = () => {
     }
   };
 
+
   // Services (added short description)
   const services = [
     { id: '1', name: 'Hair Cut', price: '₹350.00', desc: 'Stylish cut with blow dry', image: require('../../assets/images/haircut1.png') },
     { id: '2', name: 'Hair Coloring', price: '₹400.00', desc: 'Long-lasting shades', image: require('../../assets/images/haircolor1.png') },
     { id: '3', name: 'Facial', price: '₹600.00', desc: 'Glow facial therapy', image: require('../../assets/images/facial.jpg') },
   ];
+
 
   // Products (added rating + tag)
   const products = [
@@ -60,6 +63,7 @@ const HomeScreen = () => {
     { id: '3', name: 'Hair spa', price: '₹299', offer: '20%OFF', rating: '4.1', tag: 'Salon grade', image: require('../../assets/images/hairspa.webp') },
   ];
 
+
   // Videos row (thumbnails with play)
   const videos = [
     { id: '1', thumb: require('../../assets/images/haircut1.png') },
@@ -67,12 +71,14 @@ const HomeScreen = () => {
     { id: '3', thumb: require('../../assets/images/haircolor1.png') },
   ];
 
+
   // Certificates (two items like the mock)
   const certificates = [
     { id: '1', title: 'Hair Styling Certificate', image: require('../../assets/images/certificate1.png') },
     { id: '2', title: 'Certified Hair Cutting Expert', image: require('../../assets/images/certificate2.png') },
-    
+
   ];
+
 
   // Packages (two-column cards)
   const packages = [
@@ -92,6 +98,7 @@ const HomeScreen = () => {
     },
   ];
 
+
   // Product packages (small horizontal cards)
   const productPackages = [
     { id: '1', title: 'Grooming Deluxe', rate: '₹699', line1: 'Facewash, scrub, mask', tag: 'Ideal for oily skin' },
@@ -99,6 +106,7 @@ const HomeScreen = () => {
     { id: '3', title: 'Beard Care Pro', rate: '₹499', line1: 'Oil, Balm, Comb', tag: 'Shape + nourish' },
     { id: '4', title: 'Hair Care Kit', rate: '₹799', line1: 'Shampoo, Serum, Mask', tag: 'Repair + shine' },
   ];
+
 
   return (
     <View style={styles.container}>
@@ -118,16 +126,19 @@ const HomeScreen = () => {
           </View>
           <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
 
+
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <TouchableOpacity onPress={() => navigation.navigate("Cart")}>
               <Image source={require('../../assets/images/cart2.png')} style={{ marginLeft: 20, width: 24, height: 24, }} />
             </TouchableOpacity>
+
 
             <TouchableOpacity onPress={() => navigation.navigate("Notification")}>
               <Image source={require('../../assets/images/notification3.png')} style={{ marginLeft: 15, width: 24, height: 24, }} />
             </TouchableOpacity>
           </View>
         </View>
+
 
         {/* Gender Selection (radio-like) */}
         <View style={styles.genderSelection}>
@@ -146,14 +157,7 @@ const HomeScreen = () => {
           ))}
         </View>
 
-        {/* Search Bar with filter
-        <View style={styles.searchBar}>
-          <Icon name="search" size={20} color="#9E9E9E" />
-          <TextInput placeholder="Search" placeholderTextColor="#9E9E9E" style={styles.searchInput} />
-          <TouchableOpacity style={styles.searchIconBtn}>
-            <Icon name="options-outline" size={20} color="#333" />
-          </TouchableOpacity>
-        </View> */}
+
         {/* Search Bar with filter */}
         <View style={styles.searchFilContain} >
           <View style={styles.searchBar}>
@@ -166,10 +170,11 @@ const HomeScreen = () => {
           </View>
           <View >
             <TouchableOpacity style={styles.filterIconBtn}>
-              <Image source={require('../../assets/images/filter.png')}  style={{width:40, height:40,}} />
+              <Image source={require('../../assets/images/filter.png')} style={{ width: 40, height: 40, }} />
             </TouchableOpacity>
           </View>
         </View>
+
 
 
         {/* Special Offers header with navigation */}
@@ -177,6 +182,7 @@ const HomeScreen = () => {
           title="Special Offers"
           onPress={() => handleSectionNavigation('offers')}
         />
+
 
         {/* Special Offer split card */}
         <View style={styles.offerCard}>
@@ -191,6 +197,7 @@ const HomeScreen = () => {
           <Image source={require('../../assets/images/specialhaircut.png')} style={styles.offerRightImage} />
         </View>
 
+
         {/* Services Section with navigation */}
         <SectionTitle
           title="Our services"
@@ -201,12 +208,14 @@ const HomeScreen = () => {
           horizontal
           showsHorizontalScrollIndicator={false}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingHorizontal: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 15 }}
           renderItem={({ item }) => (
             <View style={styles.serviceCard}>
               <Image source={item.image} style={styles.serviceImage} />
-              <Text style={styles.serviceName}>{item.name}</Text>
-              <Text style={styles.servicePrice}>{item.price}</Text>
+              <View style={styles.nameItem}>
+                <Text style={styles.serviceName}>{item.name}</Text>
+                <Text style={styles.servicePrice}>{item.price}</Text>
+              </View>
               <Text style={styles.serviceDesc}>{item.desc}</Text>
               <TouchableOpacity style={styles.bookBtn}>
                 <Text style={styles.bookBtnText}>Book now</Text>
@@ -214,6 +223,7 @@ const HomeScreen = () => {
             </View>
           )}
         />
+
 
         {/* Appointment Banner */}
         <ImageBackground
@@ -229,6 +239,7 @@ const HomeScreen = () => {
             </TouchableOpacity>
           </View>
         </ImageBackground>
+
 
         {/* Products Section with navigation */}
         <SectionTitle
@@ -249,6 +260,7 @@ const HomeScreen = () => {
                 {item.price}  <Text style={{ color: '#29A244' }}>({item.offer})</Text>
               </Text>
 
+
               {/* rating + tag pills */}
               <View style={{ flexDirection: 'row', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
                 <View style={styles.pill}>
@@ -262,6 +274,7 @@ const HomeScreen = () => {
             </View>
           )}
         />
+
 
         {/* Videos with navigation */}
         <SectionTitle
@@ -284,6 +297,7 @@ const HomeScreen = () => {
           )}
         />
 
+
         {/* Certificates with navigation */}
         <SectionTitle
           title="Our Certificates"
@@ -297,6 +311,7 @@ const HomeScreen = () => {
             </View>
           ))}
         </View>
+
 
         {/* About our salon - No "See all" button needed */}
         <SectionTitle
@@ -321,6 +336,7 @@ const HomeScreen = () => {
           </View>
         </View>
 
+
         {/* Our Packages (2-up grid) with navigation */}
         <SectionTitle
           title="Our Packages"
@@ -343,6 +359,7 @@ const HomeScreen = () => {
             </View>
           ))}
         </View>
+
 
         {/* Product Packages (horizontal small cards) with navigation */}
         <SectionTitle
@@ -371,6 +388,7 @@ const HomeScreen = () => {
         />
       </ScrollView>
 
+
       {/* Bottom Navigation (rounded dark bar) */}
       <View style={styles.bottomBarWrap}>
         <View style={styles.bottomNav}>
@@ -386,6 +404,7 @@ const HomeScreen = () => {
     </View>
   );
 };
+
 
 // Updated SectionTitle component with navigation support
 const SectionTitle = ({
@@ -407,10 +426,13 @@ const SectionTitle = ({
   </View>
 );
 
+
 export default HomeScreen;
+
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
+
 
   header: {
     flexDirection: 'row',
@@ -426,6 +448,7 @@ const styles = StyleSheet.create({
     lineHeight: s(13),
   },
 
+
   locationText: {
     fontSize: s(14),         // ↓ smaller than name
     fontWeight: '500',       // regular weight
@@ -436,12 +459,15 @@ const styles = StyleSheet.create({
     height: s(26),
     tintColor: '#7575759C',
 
+
   },
+
 
   cart: {
     width: 24,
     height: 24,
     marginLeft: 40,
+
 
   },
   logo: {
@@ -450,6 +476,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain'
   },
   headerIcons: { flexDirection: 'row' },
+
 
   genderSelection: {
     flexDirection: 'row',
@@ -463,7 +490,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: s(16), // Increased from 14
     paddingVertical: s(10),   // Increased from 8
-    
+
     borderColor: '#E5E5E5',
     // borderRadius: 25,      // Increased from 20
     backgroundColor: '#fff',
@@ -475,6 +502,7 @@ const styles = StyleSheet.create({
   genderText: {
     marginLeft: 8,
     color: '#0b0b0bff',
+
 
   },
   genderTextActive: {
@@ -518,7 +546,9 @@ const styles = StyleSheet.create({
     width: 297,
     height: 40,
 
+
   },
+
 
   searchInput: {
     marginLeft: 10,
@@ -527,6 +557,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#0e0d0dff',
   },
+
 
   filterIconBtn: {
     width: 40, // Smaller than previous 34
@@ -542,30 +573,6 @@ const styles = StyleSheet.create({
     // elevation: 2,
   },
 
-
-  // searchBar: {
-  //   flexDirection: 'row',
-  //   backgroundColor: '#F8F8F8', // Lighter background
-  //   marginHorizontal: 15,
-  //   borderRadius: 25, // More rounded
-  //   paddingHorizontal: 15,
-  //   paddingVertical: 12,
-  //   alignItems: 'center',
-  //   marginBottom: 5,
-  // },
-  // searchInput: {
-  //   marginLeft: 8,
-  //   flex: 1,
-  //   paddingVertical: 0
-  // },
-  // searchIconBtn: {
-  //   width: 34,
-  //   height: 34,
-  //   borderRadius: 17,
-  //   backgroundColor: '#fff',
-  //   alignItems: 'center',
-  //   justifyContent: 'center'
-  // },
 
   sectionHeader: {
     flexDirection: 'row',
@@ -585,6 +592,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 
+
   // Offer split card
   offerCard: {
     marginHorizontal: 15,
@@ -599,7 +607,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     flexDirection: 'row',
     height: 189,
-    width:350,
+    width: 350,
   },
   offerLeft: {
     flex: 1.2, // Adjusted ratio
@@ -632,59 +640,78 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     marginTop: 10,
-    marginRight:10,
+    marginRight: 10,
     // alignSelf: 'flex-start',
     paddingHorizontal: 16,
     // width:134.81,
     // height:32,
-    alignItems:'center',
-    justifyContent:'center',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   offerBtnText: { color: '#111', fontWeight: '700' },
 
+  // Updated service card styles to match the design exactly
   serviceCard: {
-    width: 145, // Increased from 160
-    height:174,
-    marginHorizontal: 8, // Increased from 5
-    marginVertical: 10,
-    borderRadius: 16, // Increased from 12
+    width: 140,
+    height: 180,
+    marginRight: 12,
+    marginVertical: 5,
+    borderRadius: 12,
     backgroundColor: '#fff',
-    elevation: 3,
+    elevation: 2,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
-    shadowRadius: 6,
-    padding: 12, // Increased from 10
+    shadowRadius: 4,
+    padding: 12,
   },
   serviceImage: {
     width: '100%',
-    height: 100, // Increased from 90
-    borderRadius: 12 // Increased from 10
+    height: 80,
+    borderRadius: 8,
+    marginBottom: 8,
+    resizeMode: 'cover',
+  },
+  nameItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
   },
   serviceName: {
-    marginTop: 6,
-    fontWeight: '700'
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#333',
+    flex: 1,
   },
   servicePrice: {
-    color: '#777',
-    marginTop: 2
+    fontSize: 11,
+    fontWeight: '500',
+    color: '#0a0909ff',
   },
   serviceDesc: {
-    color: '#999',
-    fontSize: 12,
-    marginTop: 2
+    color: '#111111',
+    fontSize: 8,
+    marginBottom: 8,
+    lineHeight: 16,
   },
   bookBtn: {
     backgroundColor: '#F6B745',
     paddingVertical: 6,
-    borderRadius: 6,
-    marginTop: 8
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 20,
+    width: 68,
+    height: 22,
   },
   bookBtnText: {
     color: '#fff',
     textAlign: 'center',
-    fontWeight: '700'
+    fontWeight: '600',
+    fontSize: 8,
   },
+
 
   appointmentBanner: {
     marginHorizontal: 15,
@@ -718,6 +745,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   },
+
 
   productCard: {
     width: 170, // Increased from 160
@@ -759,6 +787,7 @@ const styles = StyleSheet.create({
     color: '#333'
   },
 
+
   videoCard: {
     width: 150,
     height: 100,
@@ -779,6 +808,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'rgba(0,0,0,0.18)',
   },
+
 
   certStrip: {
     marginHorizontal: 15,
@@ -809,6 +839,7 @@ const styles = StyleSheet.create({
     color: '#333'
   },
 
+
   aboutContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -837,6 +868,7 @@ const styles = StyleSheet.create({
     color: '#111',
     marginTop: 2
   },
+
 
   packageGrid: {
     flexDirection: 'row',
@@ -867,6 +899,7 @@ const styles = StyleSheet.create({
   },
   packageBtnText: { color: '#fff', fontWeight: '700' },
 
+
   smallPackCard: {
     width: 180,
     backgroundColor: '#FFF8E5',
@@ -888,6 +921,7 @@ const styles = StyleSheet.create({
     borderRadius: 14
   },
   smallPackBtnText: { color: '#333', fontWeight: '700' },
+
 
   bottomBarWrap: {
     position: 'absolute',
