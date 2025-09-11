@@ -13,6 +13,8 @@ import Services from "../screens/SignAuth/Services";
 import OurProducts from "../screens/SignAuth/OurProducts";
 import OurPackages from "../screens/SignAuth/OurPackages";
 import Cart from "../screens/SignAuth/Cart";
+import Notification from "../screens/SignAuth/Notification";
+import AccountScreen from "../screens/SignAuth/AccountScreen";
 
 
 
@@ -46,6 +48,8 @@ export default function RootNavigator({ isLoggedIn }: { isLoggedIn: boolean }) {
              <Stack.Screen name="OurProducts" component={OurProducts} />
              <Stack.Screen name="OurPackages" component={OurPackages}/>
              <Stack.Screen name="Cart" component={Cart}/>
+             <Stack.Screen name="Notification" component={Notification}/>
+             <Stack.Screen name="AcoountScreen" component={AccountScreen}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

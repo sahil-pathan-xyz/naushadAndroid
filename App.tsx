@@ -10,6 +10,7 @@ import ServicesScreen from './src/screens/SignAuth/Services'
 import RootNavigator from './src/navigation/RootNavigator'
 import Booking from './src/screens/SignAuth/BookingDetails'
 import BookingDetail from './src/screens/SignAuth/BookingDetail'
+import AccountScreen from './src/screens/SignAuth/AccountScreen'
 
 // import Services from './src/screens/SignAuth/Services'
 const App = () => {

@@ -11,46 +11,34 @@ import {
   ImageBackground,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-// Uncomment this if you're using React Navigation
- import { useNavigation } from '@react-navigation/native';
-
+import { useNavigation } from '@react-navigation/native';
+import { s } from 'react-native-size-matters'
 const HomeScreen = () => {
   const [gender, setGender] = useState<'Male' | 'Female'>('Male');
-  
-  // Uncomment this if using React Navigation
-   const navigation = useNavigation();
+  const navigation = useNavigation();
 
-  // Navigation handler function for "See all" buttons
+  // Fixed Navigation handler function
   const handleSectionNavigation = (section: string) => {
     switch (section) {
       case 'offers':
-        // navigation.navigate('SpecialOffersScreen');
         console.log('Navigate to Special Offers Screen');
         break;
       case 'services':
-        // navigation.navigate('ServicesScreen');
-        // console.log('Navigate to Services');
-        navigation.navigate('Services')
+        navigation.navigate('Services');
         break;
       case 'products':
-        // navigation.navigate('ProductsScreen');
-       navigation.navigate('OurProducts')
+        navigation.navigate('OurProducts');
         break;
       case 'videos':
-        // navigation.navigate('VideosScreen');
         console.log('Navigate to Videos Screen');
         break;
       case 'certificates':
-        // navigation.navigate('CertificatesScreen');
         console.log('Navigate to Certificates Screen');
         break;
       case 'packages':
-        // navigation.navigate('PackagesScreen');
-        // console.log('Navigate to Packages Screen');
-        // break;
-         navigation.navigate('OurPackages')
+        navigation.navigate('OurPackages');
+        break; 
       case 'productPackages':
-        // navigation.navigate('ProductPackagesScreen');
         console.log('Navigate to Product Packages Screen');
         break;
       default:
@@ -83,6 +71,7 @@ const HomeScreen = () => {
   const certificates = [
     { id: '1', title: 'Hair Styling Certificate', image: require('../../assets/images/certificate1.png') },
     { id: '2', title: 'Certified Hair Cutting Expert', image: require('../../assets/images/certificate2.png') },
+    
   ];
 
   // Packages (two-column cards)
@@ -114,32 +103,30 @@ const HomeScreen = () => {
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
-        {/* Header */}
-        
+        {/* Fixed Header */}
         <View style={styles.header}>
           <View>
-            <View>
-             <Icon name="location-outline" size={25} color="#777" />
-             <View/>
-            <Text style={styles.welcomeText}>Hi Aanchal!</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
-              
-              <Text style={styles.locationText}> Indore</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity>
+                <Image source={require('../../assets/images/location.png')} style={styles.locationbtn} />
+              </TouchableOpacity>
             </View>
           </View>
-
+          <View style={{ flexDirection: 'column', marginLeft: s(4) }}>
+            <Text style={styles.welcomeText}>Hi Aanchal !</Text>
+            <Text style={styles.locationText}>Indore</Text>
+          </View>
           <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
 
-         <View style={{ flexDirection: "row", alignItems: "center" }}>
-  <TouchableOpacity onPress={() => navigation.navigate("Cart")}>
-    <Icon name="cart-outline" size={26} style={{ marginLeft: 10 }} />
-  </TouchableOpacity>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <TouchableOpacity onPress={() => navigation.navigate("Cart")}>
+              <Image source={require('../../assets/images/cart2.png')} style={{ marginLeft: 20, width: 24, height: 24, }} />
+            </TouchableOpacity>
 
-  <TouchableOpacity onPress={() => navigation.navigate("Notifications")}>
-    <Icon name="notifications-outline" size={26} style={{ marginLeft: 15 }} />
-  </TouchableOpacity>
-</View>
-
+            <TouchableOpacity onPress={() => navigation.navigate("Notification")}>
+              <Image source={require('../../assets/images/notification3.png')} style={{ marginLeft: 15, width: 24, height: 24, }} />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Gender Selection (radio-like) */}
@@ -159,18 +146,35 @@ const HomeScreen = () => {
           ))}
         </View>
 
-        {/* Search Bar with filter */}
+        {/* Search Bar with filter
         <View style={styles.searchBar}>
-          <Icon name="search" size={20} color="#706e6eff" />
+          <Icon name="search" size={20} color="#9E9E9E" />
           <TextInput placeholder="Search" placeholderTextColor="#9E9E9E" style={styles.searchInput} />
           <TouchableOpacity style={styles.searchIconBtn}>
-            <Icon name="options-outline" size={20} color="#625f5fff" />
+            <Icon name="options-outline" size={20} color="#333" />
           </TouchableOpacity>
+        </View> */}
+        {/* Search Bar with filter */}
+        <View style={styles.searchFilContain} >
+          <View style={styles.searchBar}>
+            <Icon name="search" size={18} color="#9E9E9E" />
+            <TextInput
+              placeholder="Search"
+              placeholderTextColor="#9E9E9E"
+              style={styles.searchInput}
+            />
+          </View>
+          <View >
+            <TouchableOpacity style={styles.filterIconBtn}>
+              <Image source={require('../../assets/images/filter.png')}  style={{width:40, height:40,}} />
+            </TouchableOpacity>
+          </View>
         </View>
 
+
         {/* Special Offers header with navigation */}
-        <SectionTitle 
-          title="Special Offers" 
+        <SectionTitle
+          title="Special Offers"
           onPress={() => handleSectionNavigation('offers')}
         />
 
@@ -188,8 +192,8 @@ const HomeScreen = () => {
         </View>
 
         {/* Services Section with navigation */}
-        <SectionTitle 
-          title="Our services" 
+        <SectionTitle
+          title="Our services"
           onPress={() => handleSectionNavigation('services')}
         />
         <FlatList
@@ -227,8 +231,8 @@ const HomeScreen = () => {
         </ImageBackground>
 
         {/* Products Section with navigation */}
-        <SectionTitle 
-          title="Get our products" 
+        <SectionTitle
+          title="Get our products"
           onPress={() => handleSectionNavigation('products')}
         />
         <FlatList
@@ -260,8 +264,8 @@ const HomeScreen = () => {
         />
 
         {/* Videos with navigation */}
-        <SectionTitle 
-          title="Videos" 
+        <SectionTitle
+          title="Videos"
           onPress={() => handleSectionNavigation('videos')}
         />
         <FlatList
@@ -281,8 +285,8 @@ const HomeScreen = () => {
         />
 
         {/* Certificates with navigation */}
-        <SectionTitle 
-          title="Our Certificates" 
+        <SectionTitle
+          title="Our Certificates"
           onPress={() => handleSectionNavigation('certificates')}
         />
         <View style={styles.certStrip}>
@@ -295,8 +299,8 @@ const HomeScreen = () => {
         </View>
 
         {/* About our salon - No "See all" button needed */}
-        <SectionTitle 
-          title="About our salon" 
+        <SectionTitle
+          title="About our salon"
           showSeeAll={false}
         />
         <View style={styles.aboutContainer}>
@@ -318,8 +322,8 @@ const HomeScreen = () => {
         </View>
 
         {/* Our Packages (2-up grid) with navigation */}
-        <SectionTitle 
-          title="Our Packages" 
+        <SectionTitle
+          title="Our Packages"
           onPress={() => handleSectionNavigation('packages')}
         />
         <View style={styles.packageGrid}>
@@ -341,8 +345,8 @@ const HomeScreen = () => {
         </View>
 
         {/* Product Packages (horizontal small cards) with navigation */}
-        <SectionTitle 
-          title="Product Packages" 
+        <SectionTitle
+          title="Product Packages"
           onPress={() => handleSectionNavigation('productPackages')}
         />
         <FlatList
@@ -384,12 +388,12 @@ const HomeScreen = () => {
 };
 
 // Updated SectionTitle component with navigation support
-const SectionTitle = ({ 
-  title, 
+const SectionTitle = ({
+  title,
   onPress,
-  showSeeAll = true 
-}: { 
-  title: string; 
+  showSeeAll = true
+}: {
+  title: string;
   onPress?: () => void;
   showSeeAll?: boolean;
 }) => (
@@ -412,48 +416,66 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 15,
+    padding: s(15),
+    paddingTop: s(30), // Add proper top padding
   },
   welcomeText: {
-    fontSize: 10,
-    fontWeight: '400'
+    fontSize: s(11),         // ↓ slightly smaller
+    fontWeight: '700',       // bolder to match mock
+    color: '#8E8E93',           // primary text colour
+    lineHeight: s(13),
   },
+
   locationText: {
-    fontSize: 11,
-    color: '#0b0b0bff',
-    fontWeight:'500'
+    fontSize: s(14),         // ↓ smaller than name
+    fontWeight: '500',       // regular weight
+    color: '#090909ff',        // lighter grey (#8E8E93 ≈ iOS system grey)
+  },
+  locationbtn: {
+    width: s(19),
+    height: s(26),
+    tintColor: '#7575759C',
+
+  },
+
+  cart: {
+    width: 24,
+    height: 24,
+    marginLeft: 40,
+
   },
   logo: {
-    width: 154,
-    height: 87,
+    width: s(154), // Reduced from 154
+    height: s(87),  // Reduced from 87
     resizeMode: 'contain'
   },
   headerIcons: { flexDirection: 'row' },
 
   genderSelection: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginVertical: 6,
-    paddingHorizontal: 15,
-    gap: 16,
+    justifyContent: 'space-between',
+    // Increased from 6
+    paddingHorizontal: s(5),
+    gap: 20, // Increased from 16
   },
   genderBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderWidth: 1,
+    paddingHorizontal: s(16), // Increased from 14
+    paddingVertical: s(10),   // Increased from 8
+    
     borderColor: '#E5E5E5',
-    borderRadius: 20,
+    // borderRadius: 25,      // Increased from 20
     backgroundColor: '#fff',
   },
   genderBtnActive: {
-    borderColor: '#F6B745',
-    backgroundColor: '#FFF8E5'
+    // borderColor: '#fdfdfdff',
+    // backgroundColor: '#FFF8E5'
   },
   genderText: {
     marginLeft: 8,
-    color: '#111'
+    color: '#0b0b0bff',
+
   },
   genderTextActive: {
     color: '#111',
@@ -464,88 +486,145 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 8,
     borderWidth: 1.4,
-    borderColor: '#BDBDBD'
+    borderColor: '#0b0b0bff'
   },
   radioOuterActive: {
-    borderColor: '#F6B745'
+    borderColor: '#0e0e0eff'
   },
   radioInner: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#F6B745',
+    backgroundColor: '#2988FC',
     position: 'absolute',
-    top: 3.5,
-    left: 3.5
+    top: 2.5,
+    left: 2.5,
   },
-
+  searchFilContain: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  }
+  ,
   searchBar: {
     flexDirection: 'row',
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#F5F5F5', // Slightly different gray to match image
     marginHorizontal: 15,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderRadius: 22, // Slightly less rounded
+    paddingHorizontal: 16,
+    paddingVertical: 10, // Reduced from 12
     alignItems: 'center',
+    marginBottom: 8,
+    marginTop: 8, // Add top margin
+    width: 297,
+    height: 40,
+
   },
+
   searchInput: {
-    marginLeft: 8,
+    marginLeft: 10,
     flex: 1,
-    paddingVertical: 0
+    paddingVertical: 2,
+    fontSize: 15,
+    color: '#0e0d0dff',
   },
-  searchIconBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#fff',
+
+  filterIconBtn: {
+    width: 40, // Smaller than previous 34
+    height: 40, // Smaller than previous 34
+    borderRadius: 50, // Half of width/height
+    // backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    // shadowColor: '#000',
+    // shadowOffset: { width: 0, height: 1 },
+    // shadowOpacity: 0.1,
+    // shadowRadius: 2,
+    // elevation: 2,
   },
+
+
+  // searchBar: {
+  //   flexDirection: 'row',
+  //   backgroundColor: '#F8F8F8', // Lighter background
+  //   marginHorizontal: 15,
+  //   borderRadius: 25, // More rounded
+  //   paddingHorizontal: 15,
+  //   paddingVertical: 12,
+  //   alignItems: 'center',
+  //   marginBottom: 5,
+  // },
+  // searchInput: {
+  //   marginLeft: 8,
+  //   flex: 1,
+  //   paddingVertical: 0
+  // },
+  // searchIconBtn: {
+  //   width: 34,
+  //   height: 34,
+  //   borderRadius: 17,
+  //   backgroundColor: '#fff',
+  //   alignItems: 'center',
+  //   justifyContent: 'center'
+  // },
 
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginHorizontal: 15,
-    marginTop: 18,
+    marginTop: 25, // Increased from 18
+    marginBottom: 5,
     alignItems: 'center',
   },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold' },
-  seeAll: { color: '#20A090', fontWeight: '600' },
+  sectionTitle: {
+    fontSize: 18, // Increased from 16
+    fontWeight: '700' // Increased from bold
+  },
+  seeAll: {
+    color: '#20B2A6',
+    fontWeight: '600',
+    fontSize: 14,
+  },
 
   // Offer split card
   offerCard: {
     marginHorizontal: 15,
-    marginTop: 12,
-    borderRadius: 12,
+    marginTop: 15,
+    borderRadius: 16, // Increased from 12
     backgroundColor: '#fff',
-    elevation: 3,
+    elevation: 4, // Increased from 3
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
     overflow: 'hidden',
     flexDirection: 'row',
+    height: 189,
+    width:350,
   },
   offerLeft: {
-    flex: 1,
+    flex: 1.2, // Adjusted ratio
     backgroundColor: '#F6B745',
-    padding: 14,
+    padding: 18, // Increased from 14
     justifyContent: 'center',
   },
   offerBig: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#ece8e8ff'
+    color: '#fff' // Changed from #ece8e8ff
   },
   offerSmall: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#f1ececff',
+    color: '#fff', // Changed from #f1ececff
     marginTop: 2
   },
   offerDate: {
-    color: '#eae9e3ff',
-    marginTop: 8
+    color: '#fff', // Changed from #eae9e3ff
+    marginTop: s(8)
   },
   offerRightImage: {
-    width: 150,
-    height: '100%',
+    width: s(179), // Increased from 150
+    height: s(189),
     resizeMode: 'cover'
   },
   offerBtn: {
@@ -553,24 +632,34 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     marginTop: 10,
-    alignSelf: 'flex-start',
-    paddingHorizontal: 16
+    marginRight:10,
+    // alignSelf: 'flex-start',
+    paddingHorizontal: 16,
+    // width:134.81,
+    // height:32,
+    alignItems:'center',
+    justifyContent:'center',
   },
   offerBtnText: { color: '#111', fontWeight: '700' },
 
   serviceCard: {
-    width: 160,
-    marginHorizontal: 5,
+    width: 145, // Increased from 160
+    height:174,
+    marginHorizontal: 8, // Increased from 5
     marginVertical: 10,
-    borderRadius: 12,
+    borderRadius: 16, // Increased from 12
     backgroundColor: '#fff',
-    elevation: 2,
-    padding: 10,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    padding: 12, // Increased from 10
   },
   serviceImage: {
     width: '100%',
-    height: 90,
-    borderRadius: 10
+    height: 100, // Increased from 90
+    borderRadius: 12 // Increased from 10
   },
   serviceName: {
     marginTop: 6,
@@ -599,9 +688,9 @@ const styles = StyleSheet.create({
 
   appointmentBanner: {
     marginHorizontal: 15,
-    marginTop: 6,
+    marginTop: 15, // Increased from 6
     height: 202,
-    borderRadius: 12,
+    borderRadius: 16, // Increased from 12
     overflow: 'hidden',
     justifyContent: 'center',
   },
@@ -631,18 +720,22 @@ const styles = StyleSheet.create({
   },
 
   productCard: {
-    width: 160,
-    marginHorizontal: 5,
+    width: 170, // Increased from 160
+    marginHorizontal: 8, // Increased from 5
     marginVertical: 10,
-    borderRadius: 12,
+    borderRadius: 16, // Increased from 12
     backgroundColor: '#fff',
-    elevation: 2,
-    padding: 10,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    padding: 12, // Increased from 10
   },
   productImage: {
     width: '100%',
-    height: 90,
-    borderRadius: 10
+    height: 100, // Increased from 90
+    borderRadius: 12 // Increased from 10
   },
   productName: {
     marginTop: 6,
@@ -689,12 +782,13 @@ const styles = StyleSheet.create({
 
   certStrip: {
     marginHorizontal: 15,
-    marginTop: 10,
-    backgroundColor: '#FFE6A9',
-    borderRadius: 12,
-    padding: 12,
+    marginTop: 15, // Increased from 10
+    backgroundColor: '#FFF4D6', // Lighter yellow
+    borderRadius: 16, // Increased from 12
+    padding: 16, // Increased from 12
     flexDirection: 'row',
     justifyContent: 'space-between',
+    elevation: 2,
   },
   certItem: {
     width: '48%',
@@ -799,26 +893,32 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: 16,
+    bottom: 20, // Increased from 16
     alignItems: 'center'
   },
   bottomNav: {
-    backgroundColor: '#111',
-    width: '92%',
-    height: 54,
-    borderRadius: 28,
+    backgroundColor: '#1A1A1A', // Darker
+    width: '90%', // Reduced from 92%
+    height: 60, // Increased from 54
+    borderRadius: 30, // Increased from 28
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    paddingHorizontal: 10,
+    paddingHorizontal: 15, // Increased from 10
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   fabCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#f1b427ff',
+    width: 50, // Increased from 44
+    height: 50, // Increased from 44
+    borderRadius: 25, // Increased from 22
+    backgroundColor: '#F6B745',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -14,
+    marginTop: -20, // Increased from -14
+    elevation: 4,
   },
 });
